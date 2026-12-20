@@ -119,6 +119,9 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:'+';position:absolute;right:0}
 details[open] summary:after{content:'−'}
 details p{padding-bottom:19px}
+.faq a[href^="mailto:"]{overflow-wrap:anywhere}
+.faq a[href^="tel:"]{white-space:nowrap}
+@media(max-width:390px){.faq{padding-inline:20px}.faq a[href^="mailto:"]{font-size:15px}}
 .teaser{margin-top:clamp(68px,8vw,115px)}
 .teaser-title{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:30px;flex-wrap:wrap}
 .teaser-title h2{text-transform:none;font-size:clamp(34px,4vw,52px)}
@@ -380,7 +383,7 @@ body:has(header.menu-open) {overflow:hidden}
 <details><summary>When does The Hothouse open?</summary><p>Our first public Saturday is 30 January 2027. We open at 3pm and finish at midnight.</p></details>
 <details><summary>Do I need to book?</summary><p>From 3pm to 5pm it’s brunch only. Evening tables are for two hours, with arrivals from 5pm to 8pm. After 8pm, it’s walk-ins only. Brunch bookings are separate.</p></details>
 <details><summary>Is there an age limit?</summary><p>Saturdays are for over 18s. Bring your photo ID.</p></details>
-<details><summary>Can I come with a big group?</summary><p>Tell us the Saturday you have in mind and how many of you there are. <a class="text" href="mailto:merchantsyardlc@gmail.com">Email the Yard</a></p></details>
+<details><summary>Can I come in with a big group?</summary><p>Yes. If there are more than 10 of you, email us at <a class="text" href="mailto:merchantsyardlc@gmail.com">merchantsyardlc@gmail.com</a> or call <a class="text" href="tel:+447518775712">07518 775 712</a>.</p></details>
 <details><summary>Who can I ask about access?</summary><p>Call us on <a class="text" href="tel:+447518775712">07518 775 712</a> before you visit and we’ll talk you through the space.</p></details>
 <details><summary>When does the party start?</summary><p>The DJ plays from 3pm. The party runs from 8pm to midnight.</p></details>
 </dialog>
