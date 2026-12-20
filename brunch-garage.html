@@ -125,6 +125,17 @@ details p{padding-bottom:19px}
 .teaser .posters{grid-template-columns:repeat(3,minmax(0,1fr))}
 .teaser .poster img{aspect-ratio:4/5}
 .teaser h3 a:hover{text-decoration:underline}
+.music{display:block;margin-top:.5em;color:#dfd6c4;line-height:1.5}
+@media(min-width:741px){
+ .teaser .posters h3 span,.lineup .posters h3 span{display:block}
+ .teaser .posters h3,.lineup .posters h3{min-height:2.4em}
+ @supports(grid-template-rows:subgrid){
+   .teaser .posters,.lineup .posters{row-gap:0;margin-bottom:-45px}
+   .teaser .posters article p,.lineup .posters article p{margin-bottom:45px}
+   .teaser .posters article,.lineup .posters article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+   .teaser .posters h3,.lineup .posters h3{min-height:0}
+ }
+}
 @media(max-width:740px){
  .teaser-title{gap:6px;margin-bottom:16px}
  .teaser .posters{grid-template-columns:1fr;gap:20px}
@@ -133,6 +144,8 @@ details p{padding-bottom:19px}
  .teaser .posters time{align-self:end;letter-spacing:.8px;font-size:11px}
  .teaser .posters h3{font-size:clamp(19px,5.4vw,25px);align-self:center;margin:6px 0}
  .teaser .posters p{font-size:14px;align-self:start}
+ .teaser .music{font-size:14px;line-height:1.4}
+ .teaser .posters article{padding-bottom:20px;border-bottom:1px solid #f2e8d52e}
 }
 .lineup{padding-top:clamp(72px,9vw,128px);outline:none;scroll-margin-top:clamp(-108px,-7vw,-50px)}
 .lineup h2{margin:16px 0;font-size:clamp(36px,4.6vw,56px);text-transform:none}
@@ -335,7 +348,7 @@ body:has(header.menu-open) {overflow:hidden}
 <h1>Old School Garage Bottomless Brunch</h1>
 <time datetime="2027-02-27">Saturday, 27 February 2027</time>
 <p>3pm – 5pm</p>
-<p>Spend Saturday afternoon in the tipi with an old school garage DJ set from 3pm.</p>
+<p>It’s a Saturday afternoon of UK garage, from two-step to speed garage.<span class="music">Expect to hear Artful Dodger, Craig David, MJ Cole and So Solid Crew.</span></p>
 
 <p class="terms">18+. Bring valid photo ID. Evening table bookings are separate.</p>
 <p class="terms">After 8pm, it’s walk-ins only.</p>
@@ -433,7 +446,7 @@ for(const btn of all('[data-month]')){
 if($('#find-event')){
  const search=$('#find-event'),buttons=all('.switches button');
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const norm=text=>text.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+ const norm=text=>text.normalize('NFD').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
  let past=false;
  function show(){
    let n=0;
